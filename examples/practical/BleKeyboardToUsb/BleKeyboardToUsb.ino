@@ -1,23 +1,5 @@
-// Use a Bluetooth keyboard on a machine that will not pair with one: a BIOS
-// screen, a KVM, an instrument, a game console, an old PC. The ESP32 connects
-// to the BLE keyboard as a Bluetooth host and appears to the PC as an
-// ordinary wired USB keyboard - no drivers, no pairing on the PC side.
-//
-// A BLE mouse is picked up too (the same connection carries both when the
-// device is a combo, and a separate mouse can be connected as well), so the
-// PC also gets a plain USB mouse.
-//
-// Only one USB role is needed here (the keyboard side is Bluetooth, not USB),
-// so a single-USB chip like the ESP32-S3 is enough.
-//
-// Hardware: one ESP32-S3.
-//   - USB Device = the native USB port: plug this into the PC.
-//   - The serial console on UART0 shows the connection state.
-//
-// Pairing: put the keyboard in pairing mode and reset the board. The sketch
-// connects to the first connectable device advertising the HID service
-// (0x1812), pairs, and bonds; after that it reconnects on its own.
-
+// en: Bridge a BLE keyboard to USB device output
+// ja: BLEキーボードをUSB Device出力へ渡す
 #include <ESP32KeyBridge.h>
 #include <ESP32KeyBridgeEspBle.h>
 #include <ESP32KeyBridgeEspUsbDevice.h>
@@ -39,6 +21,8 @@ void setup()
   // 1) Start the hardware.
   EspUsbDeviceConfig deviceConfig;
   deviceConfig.product = "BleKeyboardToUsb";
+  // en: Initialize this component after its prerequisites; inspect the returned status where provided.
+  // ja: 前提となる機器を準備してから初期化し、結果を返すAPIでは成否を確認します。
   usbDevice.begin(deviceConfig);
 
   EspBleConfig bleConfig;
@@ -79,6 +63,8 @@ void setup()
   // and re-discovered without another scan.
   ble.setAutoReconnect(true);
   ble.hidHost().setAutoRediscover(true);
+  // en: Start work using the configured entry point; the context and objects must remain valid while it runs.
+  // ja: 設定した入口から処理を開始します。実行中はコンテキストとオブジェクトの寿命を保ちます。
   ble.scanner().start();
 
   // 3) Wire the bridge: BLE keyboard and mouse in, USB HID out. Lock state
@@ -89,6 +75,8 @@ void setup()
   bridge.addOutput(pc);
 
   esp32keybridge::ESP32KeyBridgeConfig config;
+  // en: Build/apply the registered routes and transformations after adapters have been registered.
+  // ja: Adapterを登録してから、ルートと変換の設定を構築・適用します。
   bridge.applyConfig(config);
 }
 

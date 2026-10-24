@@ -8,6 +8,8 @@ The result is a device the PC cannot tell apart from an ordinary keyboard — no
 
 The bridge core is portable C++ with **no dependency on Arduino, ESP-IDF, or any hardware**: it never reads a clock, never allocates, and runs from a single `update()` call. Everything platform-specific lives in adapters, so the whole transformation layer is unit-tested on the host machine.
 
+Start with the [example workflow](docs/GUIDE_EXAMPLES.md) and [individual example READMEs](examples/README.md) for setup, API sequence, verification and adaptation notes.
+
 ## Why use ESP32KeyBridge?
 
 - **One key model for every device.** A key is a kind plus a code (keyboard usage, consumer usage, mouse button, or a bridge-internal virtual key). Remapping *across* kinds — turn F13 into Volume Up, or a gamepad button into Escape — is one table entry, not a special case.

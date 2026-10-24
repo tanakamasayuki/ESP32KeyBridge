@@ -40,3 +40,33 @@ Start here:
 ## Candidates
 
 - BLE gamepad to keys: `EspBleHidHostGamepadInputAdapter` exists (same mapping as `GamepadToKeys`), but has no example of its own yet.
+
+## Workflow and individual READMEs
+
+Start with the [example workflow](../docs/GUIDE_EXAMPLES.md), then choose the relevant sketch.
+
+A useful starting point is [practical/KeyMonitor](practical/KeyMonitor/README.md). Check its required hardware and choose another entry below if it does not match your setup.
+
+| Example | Learn |
+|---|---|
+| [practical/BarcodeToText](practical/BarcodeToText/README.md) | Convert keyboard-mode barcode scans into Serial text |
+| [practical/BleKeyboardToUsb](practical/BleKeyboardToUsb/README.md) | Bridge a BLE keyboard to USB device output |
+| [practical/ButtonsToClassic](practical/ButtonsToClassic/README.md) | Send button-triggered keys over Classic HID |
+| [practical/ClassicKeyboardToBle](practical/ClassicKeyboardToBle/README.md) | Bridge Classic keyboard input to BLE output |
+| [practical/FootSwitch](practical/FootSwitch/README.md) | Map a foot switch to a key action |
+| [practical/GamepadToKeys](practical/GamepadToKeys/README.md) | Map gamepad controls to keyboard actions |
+| [practical/KeyMonitor](practical/KeyMonitor/README.md) | Observe incoming key events |
+| [practical/LayerKeypad](practical/LayerKeypad/README.md) | Select alternate keypad mappings through layers |
+| [practical/MediaKeys](practical/MediaKeys/README.md) | Map input to media control actions |
+| [practical/MergeKeyboards](practical/MergeKeyboards/README.md) | Merge keyboard inputs into one output |
+| [practical/MidiToKeys](practical/MidiToKeys/README.md) | Map MIDI messages into key actions |
+| [practical/NaturalScroll](practical/NaturalScroll/README.md) | Invert a mouse scroll direction |
+| [practical/NavLayer](practical/NavLayer/README.md) | Switch to a navigation key layer |
+| [practical/NumPad](practical/NumPad/README.md) | Build a keypad input and mapping |
+| [practical/ScrollDial](practical/ScrollDial/README.md) | Turn a dial into scroll input |
+| [practical/SerialTextTyper](practical/SerialTextTyper/README.md) | Inject Serial text into keyboard output |
+| [practical/SwapCtrlCapsLock](practical/SwapCtrlCapsLock/README.md) | Swap Ctrl and Caps Lock usages |
+| [practical/TouchButtons](practical/TouchButtons/README.md) | Use touch inputs as bridge buttons |
+| [practical/UsKeyboardOnJapanesePc](practical/UsKeyboardOnJapanesePc/README.md) | Convert a US keyboard for a Japanese-layout host |
+| [practical/UsbKeyboardToBle](practical/UsbKeyboardToBle/README.md) | Bridge a USB keyboard to BLE output |
+| [practical/VolumeKnob](practical/VolumeKnob/README.md) | Turn rotary input into volume controls |

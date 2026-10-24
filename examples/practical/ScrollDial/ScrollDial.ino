@@ -1,19 +1,5 @@
-// A desktop scroll dial: turning a rotary encoder scrolls the mouse wheel,
-// and pressing the encoder's shaft is a middle click. The PC sees an
-// ordinary USB mouse (wheel + buttons), so it works everywhere with no
-// driver or setting.
-//
-// This is the mapToAxis() counterpart of VolumeKnob (which uses mapToKeys()
-// for media keys): here each detent feeds a relative axis instead of tapping
-// a key. Point it at Axis::X instead of Axis::Wheel and it becomes a jog
-// dial for video scrubbing; config.setAxisScale() shapes speed and
-// direction (negative reverses, like macOS "natural" scrolling).
-//
-// Hardware: one ESP32-S3 (its single USB OTG port is the mouse device
-// plugged into the PC). An EC11-style rotary encoder with a push switch:
-// A phase = GPIO5, B phase = GPIO6, common = GND, push switch = GPIO7 and
-// GND (adjust to your wiring).
-
+// en: Turn a dial into scroll input
+// ja: DialをScroll入力へ変換する
 #include <ESP32KeyBridge.h>
 #include <ESP32KeyBridgeGpio.h>
 #include <ESP32KeyBridgeEspUsbDevice.h>
@@ -31,6 +17,8 @@ void setup()
   // 1) Start the hardware.
   EspUsbDeviceConfig deviceConfig;
   deviceConfig.product = "ScrollDial";
+  // en: Initialize this component after its prerequisites; inspect the returned status where provided.
+  // ja: 前提となる機器を準備してから初期化し、結果を返すAPIでは成否を確認します。
   usbDevice.begin(deviceConfig);
 
   // 2) Wire the bridge. The dial feeds the wheel axis; the push switch is a
@@ -48,6 +36,8 @@ void setup()
   //    to reverse, or a larger magnitude for faster scrolling.
   esp32keybridge::ESP32KeyBridgeConfig config;
   config.setAxisScale(esp32keybridge::Axis::Wheel, 1);
+  // en: Build/apply the registered routes and transformations after adapters have been registered.
+  // ja: Adapterを登録してから、ルートと変換の設定を構築・適用します。
   bridge.applyConfig(config);
 }
 

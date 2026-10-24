@@ -1,15 +1,5 @@
-// Sits between a keyboard and a PC and swaps CapsLock and Ctrl. No settings
-// are changed on the PC or on the keyboard, and the Caps Lock LED follows
-// the swapped key correctly.
-//
-// Hardware: one ESP32-P4 (two USB roles are needed, so single-USB chips
-// like the ESP32-S3 cannot run this sketch alone).
-//   - USB Device = HS port: plug this into the PC. Fixed to HS by the
-//     arduino-esp32 (3.3.10) library.
-//   - USB Host = FS port: plug the keyboard in here. Which connector the
-//     FS PHY reaches (OTG pins GPIO26/27 or CDC pins GPIO24/25) depends on
-//     the board; see README.ja.md and the swap line in setup().
-
+// en: Swap Ctrl and Caps Lock usages
+// ja: CtrlとCaps LockのUsageを交換する
 #include <ESP32KeyBridge.h>
 #include <ESP32KeyBridgeEspUsbHost.h>
 #include <ESP32KeyBridgeEspUsbDevice.h>
@@ -41,6 +31,8 @@ void setup()
   //    host explicitly takes the FS side.
   EspUsbHostConfig hostConfig;
   hostConfig.port = ESP_USB_HOST_PORT_FULL_SPEED;
+  // en: Initialize this component after its prerequisites; inspect the returned status where provided.
+  // ja: 前提となる機器を準備してから初期化し、結果を返すAPIでは成否を確認します。
   usbHost.begin(hostConfig);
 
   EspUsbDeviceConfig deviceConfig;
@@ -58,6 +50,8 @@ void setup()
                       esp32keybridge::KeyboardUsage::LeftCtrl);
   config.global.remap(esp32keybridge::KeyboardUsage::LeftCtrl,
                       esp32keybridge::KeyboardUsage::CapsLock);
+  // en: Build/apply the registered routes and transformations after adapters have been registered.
+  // ja: Adapterを登録してから、ルートと変換の設定を構築・適用します。
   bridge.applyConfig(config);
 }
 

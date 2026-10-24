@@ -40,3 +40,33 @@ examples はすべて**実用例**です。実ハードウェア構成でその�
 ## 追加候補
 
 - BLE ゲームパッドをキーに: `EspBleHidHostGamepadInputAdapter` は実装済み(`GamepadToKeys` と同じ写像)ですが、専用の example はまだありません。
+
+## 実行ガイドと個別README
+
+最初に[サンプル入門ガイド](../docs/GUIDE_EXAMPLES.ja.md)を読み、目的に合う例へ進んでください。
+
+最初の候補は[practical/KeyMonitor](practical/KeyMonitor/README.ja.md)です。必要な機器を確認し、対象が異なる場合は下の一覧から選び直してください。
+
+| 例 | 学ぶこと |
+|---|---|
+| [practical/BarcodeToText](practical/BarcodeToText/README.ja.md) | キーボード形式のバーコードをSerial文字列へ変換する |
+| [practical/BleKeyboardToUsb](practical/BleKeyboardToUsb/README.ja.md) | BLEキーボードをUSB Device出力へ渡す |
+| [practical/ButtonsToClassic](practical/ButtonsToClassic/README.ja.md) | ボタンからClassic HIDのキーを送る |
+| [practical/ClassicKeyboardToBle](practical/ClassicKeyboardToBle/README.ja.md) | Classicキーボードの入力をBLE出力へ渡す |
+| [practical/FootSwitch](practical/FootSwitch/README.ja.md) | Foot Switchをキー操作へ割り当てる |
+| [practical/GamepadToKeys](practical/GamepadToKeys/README.ja.md) | Gamepad操作をキー入力へ割り当てる |
+| [practical/KeyMonitor](practical/KeyMonitor/README.ja.md) | 入力されたキーイベントを観察する |
+| [practical/LayerKeypad](practical/LayerKeypad/README.ja.md) | LayerでKeypadの割り当てを切り替える |
+| [practical/MediaKeys](practical/MediaKeys/README.ja.md) | 入力をMedia Controlへ割り当てる |
+| [practical/MergeKeyboards](practical/MergeKeyboards/README.ja.md) | 複数キーボードの入力を1つの出力へまとめる |
+| [practical/MidiToKeys](practical/MidiToKeys/README.ja.md) | MIDIメッセージをキー操作へ変換する |
+| [practical/NaturalScroll](practical/NaturalScroll/README.ja.md) | マウスのScroll方向を反転する |
+| [practical/NavLayer](practical/NavLayer/README.ja.md) | 移動用のKey Layerへ切り替える |
+| [practical/NumPad](practical/NumPad/README.ja.md) | Keypadの入力と割り当てを組み立てる |
+| [practical/ScrollDial](practical/ScrollDial/README.ja.md) | DialをScroll入力へ変換する |
+| [practical/SerialTextTyper](practical/SerialTextTyper/README.ja.md) | Serialの文字列をキーボード出力へ注入する |
+| [practical/SwapCtrlCapsLock](practical/SwapCtrlCapsLock/README.ja.md) | CtrlとCaps LockのUsageを交換する |
+| [practical/TouchButtons](practical/TouchButtons/README.ja.md) | Touch入力をBridgeのボタンとして使う |
+| [practical/UsKeyboardOnJapanesePc](practical/UsKeyboardOnJapanesePc/README.ja.md) | USキーボードを日本語配列Host向けに変換する |
+| [practical/UsbKeyboardToBle](practical/UsbKeyboardToBle/README.ja.md) | USBキーボードをBLE出力へ渡す |
+| [practical/VolumeKnob](practical/VolumeKnob/README.ja.md) | 回転入力を音量操作へ変換する |

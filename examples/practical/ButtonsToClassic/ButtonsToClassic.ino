@@ -1,7 +1,5 @@
-// Turn three switches into a Bluetooth Classic keyboard/media controller.
-// Use this only for a legacy Host that accepts BR/EDR HID but not BLE HID.
-// Bluetooth Classic exists only on the original ESP32 (not S3/C3/C6/P4).
-
+// en: Send button-triggered keys over Classic HID
+// ja: ボタンからClassic HIDのキーを送る
 #include <ESP32KeyBridge.h>
 #include <ESP32KeyBridgeEspBleClassic.h>
 #include <ESP32KeyBridgeGpio.h>
@@ -23,6 +21,8 @@ void setup()
   bluetoothConfig.deviceName = "KeyBridge Classic";
   bluetoothConfig.classOfDevice.majorDeviceClass = 0x05; // Peripheral
   bluetoothConfig.classOfDevice.minorDeviceClass = 0x10; // Keyboard
+  // en: Initialize this component after its prerequisites; inspect the returned status where provided.
+  // ja: 前提となる機器を準備してから初期化し、結果を返すAPIでは成否を確認します。
   if (!bluetooth.begin(bluetoothConfig))
   {
     Serial.printf("Classic start failed: %s\n", bluetooth.lastErrorDetail().c_str());
@@ -37,6 +37,8 @@ void setup()
   bridge.addOutput(host);
 
   esp32keybridge::ESP32KeyBridgeConfig config;
+  // en: Build/apply the registered routes and transformations after adapters have been registered.
+  // ja: Adapterを登録してから、ルートと変換の設定を構築・適用します。
   bridge.applyConfig(config);
 }
 

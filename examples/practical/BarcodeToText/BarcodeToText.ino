@@ -1,13 +1,5 @@
-// Turns a USB HID barcode reader (the kind that "types" the barcode as
-// keystrokes) into a stream of text on the serial port. Read the barcodes
-// from a PC serial monitor, or feed them to another device — no keyboard
-// focus or foreground app needed.
-//
-// Hardware: one ESP32-S3. The barcode reader plugs into the USB OTG port
-// (read as a USB Host); the decoded text comes out Serial (the board's
-// USB-serial, i.e. the PC-facing serial port). Any keyboard-mode HID
-// scanner works.
-
+// en: Convert keyboard-mode barcode scans into Serial text
+// ja: キーボード形式のバーコードをシリアル文字列へ変換する
 #include <ESP32KeyBridge.h>
 #include <ESP32KeyBridgeEspUsbHost.h>
 #include <ESP32KeyBridgeSerial.h>
@@ -23,6 +15,8 @@ void setup()
 {
   // 1) Start the hardware.
   Serial.begin(115200);
+  // en: Initialize this component after its prerequisites; inspect the returned status where provided.
+  // ja: 前提となる機器を準備してから初期化し、結果を返すAPIでは成否を確認します。
   usbHost.begin();
 
   // 2) Wire the bridge. The layout lives with the input: the scanner is
@@ -38,6 +32,8 @@ void setup()
   bridge.addOutput(text);
 
   // 3) Build and apply the configuration.
+  // en: Build/apply the registered routes and transformations after adapters have been registered.
+  // ja: Adapterを登録してから、ルートと変換の設定を構築・適用します。
   bridge.applyConfig(config);
 }
 

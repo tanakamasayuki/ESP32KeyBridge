@@ -1,7 +1,5 @@
-// Make a legacy Bluetooth Classic keyboard visible to a BLE-only Host. Both
-// radios run on one original ESP32. BLE + Classic dual-host mode is useful but
-// experimental in EspBle; use it only when a single transport cannot work.
-
+// en: Bridge Classic keyboard input to BLE output
+// ja: Classicキーボードの入力をBLE出力へ渡す
 #include <ESP32KeyBridge.h>
 #include <ESP32KeyBridgeEspBle.h>
 #include <ESP32KeyBridgeEspBleClassic.h>
@@ -28,12 +26,16 @@ void setup()
   bleConfig.deviceName = "KeyBridge BLE";
   bleConfig.security.enabled = true;
   bleConfig.security.bonding = true;
+  // en: Initialize this component after its prerequisites; inspect the returned status where provided.
+  // ja: 前提となる機器を準備してから初期化し、結果を返すAPIでは成否を確認します。
   if (!ble.begin(bleConfig))
   {
     Serial.printf("BLE start failed: %s\n", ble.lastErrorDetail().c_str());
     return;
   }
   ble.advertising().setName(bleConfig.deviceName);
+  // en: Start work using the configured entry point; the context and objects must remain valid while it runs.
+  // ja: 設定した入口から処理を開始します。実行中はコンテキストとオブジェクトの寿命を保ちます。
   ble.advertising().start();
   ble.onDisconnected([](const EspBleConnection &) { ble.advertising().start(); });
 
@@ -51,6 +53,8 @@ void setup()
   bridge.addOutput(host);
 
   esp32keybridge::ESP32KeyBridgeConfig config;
+  // en: Build/apply the registered routes and transformations after adapters have been registered.
+  // ja: Adapterを登録してから、ルートと変換の設定を構築・適用します。
   bridge.applyConfig(config);
 }
 

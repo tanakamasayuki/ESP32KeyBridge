@@ -1,23 +1,5 @@
-// Use a USB gamepad to control the PC as a keyboard: the D-pad becomes the
-// arrow keys and the face buttons become Space/Enter/Escape. Handy for
-// kiosks, a media PC on the couch, retro emulators that only take a
-// keyboard, or as an accessible input. The PC sees an ordinary keyboard,
-// so nothing is installed.
-//
-// The gamepad adapter maps controls to keys (any key kind); the bridge then
-// forwards them like any other keyboard input, so you can also remap or add
-// layers on top. Only mapped controls do anything.
-//
-// Button numbers differ between controllers. If a button does the wrong
-// thing, press each button and adjust the mapButton() numbers below (or read
-// the raw numbers with EspUsbHost's gamepad example).
-//
-// Hardware: one ESP32-P4 (two USB roles are needed, so single-USB chips like
-// the ESP32-S3 cannot run this sketch alone).
-//   - USB Device = HS port: plug this into the PC.
-//   - USB Host = FS port: plug the gamepad in here.
-// The P4 USB port details are documented in the SwapCtrlCapsLock example.
-
+// en: Map gamepad controls to keyboard actions
+// ja: Gamepad操作をキー入力へ割り当てる
 #include <ESP32KeyBridge.h>
 #include <ESP32KeyBridgeEspUsbHost.h>
 #include <ESP32KeyBridgeEspUsbDevice.h>
@@ -37,6 +19,8 @@ void setup()
   //    host explicitly takes the FS side.
   EspUsbHostConfig hostConfig;
   hostConfig.port = ESP_USB_HOST_PORT_FULL_SPEED;
+  // en: Initialize this component after its prerequisites; inspect the returned status where provided.
+  // ja: 前提となる機器を準備してから初期化し、結果を返すAPIでは成否を確認します。
   usbHost.begin(hostConfig);
 
   EspUsbDeviceConfig deviceConfig;
@@ -57,6 +41,8 @@ void setup()
 
   // 3) No transform needed: the mapped keys pass straight through.
   esp32keybridge::ESP32KeyBridgeConfig config;
+  // en: Build/apply the registered routes and transformations after adapters have been registered.
+  // ja: Adapterを登録してから、ルートと変換の設定を構築・適用します。
   bridge.applyConfig(config);
 }
 

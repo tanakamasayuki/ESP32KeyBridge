@@ -8,6 +8,8 @@ ESP32KeyBridge は、ESP32 を**キーボードと、それを読む機器の間
 
 bridge の core は **Arduino / ESP-IDF / ハードウェアのいずれにも依存しない**移植可能な C++ です。時刻を読まず、動的確保をせず、単一の `update()` から駆動されます。プラットフォーム依存はすべてアダプタ層にあるので、変換ロジック全体をホスト PC 上の unit test で固定できます。
 
+初めて使う場合は[サンプル入門ガイド](docs/GUIDE_EXAMPLES.ja.md)と[各例の日英README](examples/README.ja.md)を参照してください。準備、APIの流れ、確認方法、組み込み時の注意を説明しています。
+
 ## ESP32KeyBridge を使う理由
 
 - **どのデバイスも 1 つのキーモデルで扱える。** キーは「種別 + 値」です(keyboard usage / consumer usage / マウスボタン / bridge 内部の virtual キー)。**種別をまたぐリマップ** — F13 を音量アップに、ゲームパッドのボタンを Escape に — はテーブル 1 行であって、特別扱いではありません。

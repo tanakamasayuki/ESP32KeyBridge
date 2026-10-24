@@ -1,24 +1,5 @@
-// Make a wired USB keyboard wireless: the keyboard plugs into the ESP32, and
-// the PC / tablet / phone sees a Bluetooth keyboard. Everything the bridge
-// can do to keys (remap, layers, layout conversion) still applies on the way
-// through - this sketch keeps it to a straight pass-through plus one extra:
-// CapsLock is turned into a hold-to-navigate layer, because a wireless
-// keyboard is usually used somewhere without a mouse.
-//
-// Only one USB role is needed here (the PC side is Bluetooth, not USB), so a
-// single-USB chip like the ESP32-S3 is enough - unlike the USB-to-USB
-// examples, which need an ESP32-P4.
-//
-// Hardware: one ESP32-S3.
-//   - USB Host = the native USB port: plug the keyboard in here. The board
-//     must be able to supply bus power to the keyboard (a board with a USB-A
-//     host connector, or a USB-OTG cable plus external 5V).
-//   - Power the board from its UART port or a battery; the serial console on
-//     UART0 shows the pairing state.
-//
-// Pairing: the device advertises as "KeyBridge Keyboard". Pair with it from
-// the PC/phone Bluetooth settings once; bonding keeps it paired afterwards.
-
+// en: Bridge a USB keyboard to BLE output
+// ja: USBキーボードをBLE出力へ渡す
 #include <ESP32KeyBridge.h>
 #include <ESP32KeyBridgeEspBle.h>
 #include <ESP32KeyBridgeEspUsbHost.h>
@@ -39,6 +20,8 @@ void setup()
   // 1) Start the hardware. The output adapter declared its HID profiles when
   //    it was constructed, so ble.begin() below publishes a keyboard +
   //    consumer + mouse HID service.
+  // en: Initialize this component after its prerequisites; inspect the returned status where provided.
+  // ja: 前提となる機器を準備してから初期化し、結果を返すAPIでは成否を確認します。
   usbHost.begin();
 
   EspBleConfig bleConfig;
@@ -52,6 +35,8 @@ void setup()
     return;
   }
   ble.advertising().setName(bleConfig.deviceName);
+  // en: Start work using the configured entry point; the context and objects must remain valid while it runs.
+  // ja: 設定した入口から処理を開始します。実行中はコンテキストとオブジェクトの寿命を保ちます。
   ble.advertising().start();
   // Advertise again after the host walks away, so it can come back.
   ble.onDisconnected([](const EspBleConnection &) { ble.advertising().start(); });
@@ -69,6 +54,8 @@ void setup()
   nav.remap(esp32keybridge::KeyboardUsage::J, esp32keybridge::KeyboardUsage::Down);
   nav.remap(esp32keybridge::KeyboardUsage::K, esp32keybridge::KeyboardUsage::Up);
   nav.remap(esp32keybridge::KeyboardUsage::L, esp32keybridge::KeyboardUsage::Right);
+  // en: Build/apply the registered routes and transformations after adapters have been registered.
+  // ja: Adapterを登録してから、ルートと変換の設定を構築・適用します。
   bridge.applyConfig(config);
 }
 

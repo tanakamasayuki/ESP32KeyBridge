@@ -1,20 +1,5 @@
-// Give any USB keyboard a "hold to navigate" layer: while CapsLock is held,
-// H/J/K/L become the arrow keys (and U/O become Home/End), like a laptop Fn
-// layer or the vim arrows. Nothing is installed on the PC, and CapsLock
-// itself no longer toggles caps - it becomes the layer (Fn) key.
-//
-// How the layer works: CapsLock is remapped to a virtual key that triggers
-// a layer; while that trigger is held, the layer's remaps apply. Resolution
-// is fixed at press time, so releasing CapsLock first still holds whatever
-// arrow was already pressed - no stuck keys.
-//
-// Hardware: one ESP32-P4 (two USB roles are needed, so single-USB chips
-// like the ESP32-S3 cannot run this sketch alone).
-//   - USB Device = HS port: plug this into the PC.
-//   - USB Host = FS port: plug the keyboard in here.
-// The P4 USB port details (and the optional FS PHY swap) are documented in
-// the SwapCtrlCapsLock example; this sketch follows the same wiring.
-
+// en: Switch to a navigation key layer
+// ja: 移動用のキー Layerへ切り替える
 #include <ESP32KeyBridge.h>
 #include <ESP32KeyBridgeEspUsbHost.h>
 #include <ESP32KeyBridgeEspUsbDevice.h>
@@ -34,6 +19,8 @@ void setup()
   //    host explicitly takes the FS side.
   EspUsbHostConfig hostConfig;
   hostConfig.port = ESP_USB_HOST_PORT_FULL_SPEED;
+  // en: Initialize this component after its prerequisites; inspect the returned status where provided.
+  // ja: 前提となる機器を準備してから初期化し、結果を返すAPIでは成否を確認します。
   usbHost.begin(hostConfig);
 
   EspUsbDeviceConfig deviceConfig;
@@ -66,6 +53,8 @@ void setup()
   nav.remap(esp32keybridge::KeyboardUsage::U, esp32keybridge::KeyboardUsage::Home);
   nav.remap(esp32keybridge::KeyboardUsage::O, esp32keybridge::KeyboardUsage::End);
 
+  // en: Build/apply the registered routes and transformations after adapters have been registered.
+  // ja: Adapterを登録してから、ルートと変換の設定を構築・適用します。
   bridge.applyConfig(config);
 }
 

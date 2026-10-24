@@ -1,12 +1,5 @@
-// A USB volume knob: turning a rotary encoder adjusts the PC volume,
-// pressing it toggles mute.
-//
-// Hardware: one ESP32-S3 (its single USB OTG port is the device plugged
-// into the PC) and an EC11-style rotary encoder: the A/B phases on the
-// pins below with the common pin to GND, the push switch to GND. The
-// encoder is counted by the PCNT peripheral (hardware counting, no
-// interrupts).
-
+// en: Turn rotary input into volume controls
+// ja: 回転入力を音量操作へ変換する
 #include <ESP32KeyBridge.h>
 #include <ESP32KeyBridgeGpio.h>
 #include <ESP32KeyBridgeEspUsbDevice.h>
@@ -24,6 +17,8 @@ void setup()
   // 1) Start the hardware.
   EspUsbDeviceConfig deviceConfig;
   deviceConfig.product = "VolumeKnob";
+  // en: Initialize this component after its prerequisites; inspect the returned status where provided.
+  // ja: 前提となる機器を準備してから初期化し、結果を返すAPIでは成否を確認します。
   usbDevice.begin(deviceConfig);
 
   // 2) Describe the knob and wire the bridge. Each detent taps the mapped
@@ -38,6 +33,8 @@ void setup()
 
   // 3) Build and apply the configuration (nothing to transform here).
   esp32keybridge::ESP32KeyBridgeConfig config;
+  // en: Build/apply the registered routes and transformations after adapters have been registered.
+  // ja: Adapterを登録してから、ルートと変換の設定を構築・適用します。
   bridge.applyConfig(config);
 }
 

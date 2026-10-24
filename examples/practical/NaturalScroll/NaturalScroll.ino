@@ -1,14 +1,5 @@
-// Inverts the mouse wheel direction in hardware: natural scrolling on any
-// PC without touching its settings (locked-down office machines, shared
-// PCs, or one mouse behaving the same across every OS).
-//
-// Hardware: one ESP32-P4 (two USB roles are needed).
-//   - USB Device = HS port: plug this into the PC. Enumerates as a
-//     composite keyboard + consumer + mouse device. Fixed to HS by the
-//     arduino-esp32 (3.3.10) library.
-//   - USB Host = FS port: plug the mouse in here. Port details and
-//     board caveats: see SwapCtrlCapsLock/README.ja.md.
-
+// en: Invert a mouse scroll direction
+// ja: マウスのScroll方向を反転する
 #include <ESP32KeyBridge.h>
 #include <ESP32KeyBridgeEspUsbHost.h>
 #include <ESP32KeyBridgeEspUsbDevice.h>
@@ -37,6 +28,8 @@ void setup()
   //    host explicitly takes the FS side.
   EspUsbHostConfig hostConfig;
   hostConfig.port = ESP_USB_HOST_PORT_FULL_SPEED;
+  // en: Initialize this component after its prerequisites; inspect the returned status where provided.
+  // ja: 前提となる機器を準備してから初期化し、結果を返すAPIでは成否を確認します。
   usbHost.begin(hostConfig);
 
   EspUsbDeviceConfig deviceConfig;
@@ -51,6 +44,8 @@ void setup()
   //    the direction; buttons and pointer movement pass through untouched.
   esp32keybridge::ESP32KeyBridgeConfig config;
   config.setAxisScale(esp32keybridge::Axis::Wheel, -1);
+  // en: Build/apply the registered routes and transformations after adapters have been registered.
+  // ja: Adapterを登録してから、ルートと変換の設定を構築・適用します。
   bridge.applyConfig(config);
 }
 

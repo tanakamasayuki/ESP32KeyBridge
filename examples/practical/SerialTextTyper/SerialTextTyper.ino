@@ -1,14 +1,5 @@
-// Types text received over the serial port into the PC as keystrokes.
-// Useful for test automation, kiosk provisioning, or sending clipboard
-// text to a machine you can only reach as a keyboard.
-//
-// Hardware: one ESP32-S3. Its USB OTG port is the keyboard device plugged
-// into the PC, so the text arrives on the UART serial (pins or the
-// board's USB-serial converter), line by line.
-//
-// There is no input adapter here: the text stream is a first-class input
-// of the bridge (typeText / typeChar).
-
+// en: Inject Serial text into keyboard output
+// ja: シリアルの文字列をキーボード出力へ注入する
 #include <ESP32KeyBridge.h>
 #include <ESP32KeyBridgeEspUsbDevice.h>
 #include <EspUsbDevice.h>
@@ -47,6 +38,8 @@ void setup()
   // 1) Start the hardware.
   EspUsbDeviceConfig deviceConfig;
   deviceConfig.product = "SerialTextTyper";
+  // en: Initialize this component after its prerequisites; inspect the returned status where provided.
+  // ja: 前提となる機器を準備してから初期化し、結果を返すAPIでは成否を確認します。
   usbDevice.begin(deviceConfig);
 
   // 2) Wire the bridge. Characters are expanded into keystrokes with

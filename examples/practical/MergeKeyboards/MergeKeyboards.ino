@@ -1,26 +1,5 @@
-// Merge several input devices into one keyboard the PC sees. A USB keyboard
-// and a few extra GPIO macro buttons are combined and forwarded to the PC as
-// a single HID device: keys from either source appear together, so you can
-// bolt extra hardware keys onto an existing keyboard without the PC knowing.
-//
-// Two kinds of merging happen here:
-//   - The USB Host keyboard adapter already merges every keyboard on its
-//     stack (plug a USB hub with several keyboards and they all combine, up
-//     to 4) - that is one addInput().
-//   - Adding a second, different input (the GPIO macro pad) with another
-//     addInput() merges across adapters too.
-// The merge is a union: a key stays pressed until every source that holds
-// it releases it, so the same key on two devices never gets stuck.
-//
-// Hardware: one ESP32-P4 (two USB roles are needed - USB keyboard input and
-// USB device output - so single-USB chips like the ESP32-S3 cannot run this
-// sketch alone).
-//   - USB Device = HS port: plug this into the PC.
-//   - USB Host = FS port: plug the keyboard (or a hub of keyboards) in here.
-// The P4 USB port details are documented in the SwapCtrlCapsLock example.
-// The GPIO macro buttons are momentary switches between the pins below and
-// GND (internal pull-up, closed = pressed).
-
+// en: Merge keyboard inputs into one output
+// ja: 複数キーボードの入力を1つの出力へまとめる
 #include <ESP32KeyBridge.h>
 #include <ESP32KeyBridgeEspUsbHost.h>
 #include <ESP32KeyBridgeGpio.h>
@@ -42,6 +21,8 @@ void setup()
   //    host explicitly takes the FS side.
   EspUsbHostConfig hostConfig;
   hostConfig.port = ESP_USB_HOST_PORT_FULL_SPEED;
+  // en: Initialize this component after its prerequisites; inspect the returned status where provided.
+  // ja: 前提となる機器を準備してから初期化し、結果を返すAPIでは成否を確認します。
   usbHost.begin(hostConfig);
 
   EspUsbDeviceConfig deviceConfig;
@@ -63,6 +44,8 @@ void setup()
   // 3) No transform needed: the default configuration passes the merged
   //    keys straight through.
   esp32keybridge::ESP32KeyBridgeConfig config;
+  // en: Build/apply the registered routes and transformations after adapters have been registered.
+  // ja: Adapterを登録してから、ルートと変換の設定を構築・適用します。
   bridge.applyConfig(config);
 }
 

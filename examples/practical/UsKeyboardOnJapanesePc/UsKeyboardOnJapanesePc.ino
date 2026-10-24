@@ -1,13 +1,5 @@
-// Lets a US-engraved keyboard (or barcode reader) type exactly what its
-// keycaps say on a PC that stays configured for the Japanese (ja_jp)
-// layout. No settings are changed on the PC.
-//
-// Hardware: one ESP32-P4 (two USB roles are needed).
-//   - USB Device = HS port: plug this into the PC. Fixed to HS by the
-//     arduino-esp32 (3.3.10) library.
-//   - USB Host = FS port: plug the US keyboard / barcode reader in here.
-//     Port details and board caveats: see SwapCtrlCapsLock/README.ja.md.
-
+// en: Convert a US keyboard for a Japanese-layout host
+// ja: USキーボードを日本語配列Host向けに変換する
 #include <ESP32KeyBridge.h>
 #include <ESP32KeyBridgeEspUsbHost.h>
 #include <ESP32KeyBridgeEspUsbDevice.h>
@@ -36,6 +28,8 @@ void setup()
   //    host explicitly takes the FS side.
   EspUsbHostConfig hostConfig;
   hostConfig.port = ESP_USB_HOST_PORT_FULL_SPEED;
+  // en: Initialize this component after its prerequisites; inspect the returned status where provided.
+  // ja: 前提となる機器を準備してから初期化し、結果を返すAPIでは成否を確認します。
   usbHost.begin(hostConfig);
 
   EspUsbDeviceConfig deviceConfig;
@@ -62,6 +56,8 @@ void setup()
   // conversion off/on at runtime. Pause exists on most keyboards and is
   // rarely used.
   config.layoutConversionToggle = esp32keybridge::KeyboardUsage::Pause;
+  // en: Build/apply the registered routes and transformations after adapters have been registered.
+  // ja: Adapterを登録してから、ルートと変換の設定を構築・適用します。
   bridge.applyConfig(config);
 }
 

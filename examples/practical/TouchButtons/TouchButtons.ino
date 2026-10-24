@@ -1,23 +1,5 @@
-// How to write your own input adapter, using the ESP32-S3's built-in
-// capacitive touch pads as the example hardware. Touch a pad and a media key
-// is sent to the PC. No external library and no extra parts: a short wire
-// (or a piece of foil, or just the pin) on each touch GPIO is enough.
-//
-// The point of this example is the pattern, not the touch sensor. An input
-// adapter is any class that:
-//   1) subclasses esp32keybridge::InputAdapter,
-//   2) reads its hardware in update(), and
-//   3) returns the currently-pressed keys from keys().
-// That is the whole required contract. connected() (default: always
-// present), setLockState() (default: ignore), and takeAxisDelta() (default:
-// no movement) are optional overrides. Read your I2C expander, a sensor, a
-// network packet, anything, in update(); press/release keys in an internal
-// KeySet; hand it back from keys(). The bridge does the rest (merge, remap,
-// layers, output).
-//
-// Hardware: one ESP32-S3 (its single USB OTG port is the keyboard device
-// plugged into the PC). Touch GPIOs 4/5/6 (adjust to your board).
-
+// en: Use touch inputs as bridge buttons
+// ja: Touch入力をBridgeのボタンとして使う
 #include <ESP32KeyBridge.h>
 #include <ESP32KeyBridgeEspUsbDevice.h>
 #include <EspUsbDevice.h>
@@ -117,6 +99,8 @@ void setup()
   // 1) Start the hardware.
   EspUsbDeviceConfig deviceConfig;
   deviceConfig.product = "TouchButtons";
+  // en: Initialize this component after its prerequisites; inspect the returned status where provided.
+  // ja: 前提となる機器を準備してから初期化し、結果を返すAPIでは成否を確認します。
   usbDevice.begin(deviceConfig);
 
   // 2) Describe the pads and wire the bridge - a touch media strip. Use
@@ -130,6 +114,8 @@ void setup()
   // 3) No transform needed: the pad keys pass straight through. (A config
   //    could still remap or layer them, since this is an ordinary input.)
   esp32keybridge::ESP32KeyBridgeConfig config;
+  // en: Build/apply the registered routes and transformations after adapters have been registered.
+  // ja: Adapterを登録してから、ルートと変換の設定を構築・適用します。
   bridge.applyConfig(config);
 }
 

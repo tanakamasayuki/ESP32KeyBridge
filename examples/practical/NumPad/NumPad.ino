@@ -1,18 +1,5 @@
-// A homemade numeric keypad: 12 switches in a 4x3 matrix wired straight
-// to GPIO pins, showing up as a USB keyboard. The same recipe scales to
-// macro pads and full custom keyboards.
-//
-// Hardware: one ESP32-S3 (its single USB OTG port is the keyboard device
-// plugged into the PC) and a switch matrix: each switch sits between one
-// row line and one column line. Diodes are optional — without them, ghost
-// blocking limits reliable chords to two keys.
-//
-//   Layout            rows (scan outputs)   columns (inputs, pull-up)
-//   7 8 9             GPIO4  GPIO5          GPIO10  GPIO11  GPIO12
-//   4 5 6             GPIO6  GPIO7
-//   1 2 3
-//   0 . Enter
-
+// en: Build a keypad input and mapping
+// ja: Keypadの入力と割り当てを組み立てる
 #include <ESP32KeyBridge.h>
 #include <ESP32KeyBridgeGpio.h>
 #include <ESP32KeyBridgeEspUsbDevice.h>
@@ -29,6 +16,8 @@ void setup()
   // 1) Start the hardware.
   EspUsbDeviceConfig deviceConfig;
   deviceConfig.product = "NumPad";
+  // en: Initialize this component after its prerequisites; inspect the returned status where provided.
+  // ja: 前提となる機器を準備してから初期化し、結果を返すAPIでは成否を確認します。
   usbDevice.begin(deviceConfig);
 
   // 2) Describe the matrix and wire the bridge. Wiring and keymap are
@@ -64,6 +53,8 @@ void setup()
 
   // 3) Build and apply the configuration (nothing to transform here).
   esp32keybridge::ESP32KeyBridgeConfig config;
+  // en: Build/apply the registered routes and transformations after adapters have been registered.
+  // ja: Adapterを登録してから、ルートと変換の設定を構築・適用します。
   bridge.applyConfig(config);
 }
 

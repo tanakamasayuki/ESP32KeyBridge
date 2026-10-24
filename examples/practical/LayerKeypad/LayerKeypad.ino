@@ -1,19 +1,5 @@
-// A small GPIO keypad with two functions per key: normally the four keys
-// are document/slide navigation (Page Up/Down, Home, End); while the Fn key
-// is held they become media keys (volume and track skip). One physical
-// pad, two banks - the classic Fn layer, built from plain buttons.
-//
-// How the layer works: the Fn key is a virtual key that triggers a layer.
-// While it is held, the layer's remaps apply (here the navigation keys turn
-// into consumer/media usages - a layer can remap across key kinds); with Fn
-// released, every key passes through as its base function. Resolution is
-// fixed at press time, so a key held across an Fn release keeps the value it
-// was pressed as (no stuck keys).
-//
-// Hardware: one ESP32-S3 (its single USB OTG port is the keyboard device
-// plugged into the PC) and momentary switches between the pins below and
-// GND. The pins use the internal pull-up; closed = pressed.
-
+// en: Select alternate keypad mappings through layers
+// ja: LayerでKeypadの割り当てを切り替える
 #include <ESP32KeyBridge.h>
 #include <ESP32KeyBridgeGpio.h>
 #include <ESP32KeyBridgeEspUsbDevice.h>
@@ -34,6 +20,8 @@ void setup()
   // 1) Start the hardware.
   EspUsbDeviceConfig deviceConfig;
   deviceConfig.product = "LayerKeypad";
+  // en: Initialize this component after its prerequisites; inspect the returned status where provided.
+  // ja: 前提となる機器を準備してから初期化し、結果を返すAPIでは成否を確認します。
   usbDevice.begin(deviceConfig);
 
   // 2) Describe the switches and wire the bridge: addKey(pin, key,
@@ -64,6 +52,8 @@ void setup()
            esp32keybridge::ConsumerUsage::ScanPreviousTrack);
   fn.remap(esp32keybridge::KeyboardUsage::End,
            esp32keybridge::ConsumerUsage::ScanNextTrack);
+  // en: Build/apply the registered routes and transformations after adapters have been registered.
+  // ja: Adapterを登録してから、ルートと変換の設定を構築・適用します。
   bridge.applyConfig(config);
 }
 

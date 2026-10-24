@@ -1,22 +1,5 @@
-// Turn a USB MIDI controller's pads/keys into keyboard shortcuts: hitting a
-// pad presses a key on the PC. Mapped here to F13-F16 (function keys that
-// apps let you bind to macros without clashing with anything), plus two
-// media keys. The PC sees an ordinary keyboard, so no driver or MIDI
-// software is needed.
-//
-// A MIDI Note On (velocity > 0) presses the mapped key and Note Off releases
-// it, so a held pad holds the key. Only mapped notes do anything; any key
-// kind is allowed, and you can remap or layer on top like any input.
-//
-// Note numbers differ between controllers (drum pads often start at note 36
-// = C1). If a pad does the wrong thing, adjust the mapNote() numbers below.
-//
-// Hardware: one ESP32-P4 (two USB roles are needed, so single-USB chips like
-// the ESP32-S3 cannot run this sketch alone).
-//   - USB Device = HS port: plug this into the PC.
-//   - USB Host = FS port: plug the MIDI controller in here.
-// The P4 USB port details are documented in the SwapCtrlCapsLock example.
-
+// en: Map MIDI messages into key actions
+// ja: MIDIメッセージをキー操作へ変換する
 #include <ESP32KeyBridge.h>
 #include <ESP32KeyBridgeEspUsbHost.h>
 #include <ESP32KeyBridgeEspUsbDevice.h>
@@ -36,6 +19,8 @@ void setup()
   //    host explicitly takes the FS side.
   EspUsbHostConfig hostConfig;
   hostConfig.port = ESP_USB_HOST_PORT_FULL_SPEED;
+  // en: Initialize this component after its prerequisites; inspect the returned status where provided.
+  // ja: 前提となる機器を準備してから初期化し、結果を返すAPIでは成否を確認します。
   usbHost.begin(hostConfig);
 
   EspUsbDeviceConfig deviceConfig;
@@ -57,6 +42,8 @@ void setup()
 
   // 3) No transform needed: the mapped keys pass straight through.
   esp32keybridge::ESP32KeyBridgeConfig config;
+  // en: Build/apply the registered routes and transformations after adapters have been registered.
+  // ja: Adapterを登録してから、ルートと変換の設定を構築・適用します。
   bridge.applyConfig(config);
 }
 
